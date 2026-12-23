@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gao Jinyu (A214535) | CampusHealth P2 e-Portfolio</title>
+  <style>
+    :root {
+      --primary: #2e7d32;       /* SDG 3 Green */
+      --primary-dark: #1b5e20;
+      --primary-light: #e8f5e9;
+      --accent: #00897b;
+      --bg: #f7faf7;
+      --surface: #ffffff;
+      --text: #1f2933;
+      --muted: #52606d;
+      --border: #d9e2ec;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* Sticky Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--primary);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+
+    section {
+      padding: 3.5rem 0 1.5rem;
+      scroll-margin-top: 72px;
+    }
+
+    h1, h2, h3 {
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    h2 {
+      font-size: 1.85rem;
+      margin-bottom: 0.5rem;
+      color: var(--primary-dark);
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      max-width: 720px;
+    }
+
+    /* Hero / Home Section */
+    #home {
+      padding-top: 2rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card h1 {
+      color: #ffffff;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-meta {
+      font-size: 1rem;
+      opacity: 0.95;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-intro {
+      max-width: 740px;
+      font-size: 1.02rem;
+      opacity: 0.95;
+      margin-bottom: 1.25rem;
+    }
+
+    .sdg-box {
+      background: rgba(255, 255, 255, 0.14);
+      border-left: 4px solid #a5d6a7;
+      padding: 0.9rem 1.1rem;
+      border-radius: 6px;
+      max-width: 760px;
+      font-size: 0.95rem;
+    }
+
+    /* Grids & Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .card-featured {
+      max-width: 820px;
+    }
+
+    .card-tag {
+      align-self: flex-start;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .card p strong {
+      color: var(--text);
+    }
+
+    /* Feature List inside Project Card */
+    .feature-list {
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .feature-list li {
+      margin-bottom: 0.35rem;
+    }
+
+    /* Responsive YouTube Embed */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%; /* 16:9 */
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      background: #e9eef2;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      transition: background 0.2s ease, transform 0.15s ease;
+      margin-top: 0.5rem;
+    }
+
+    .btn:hover,
+    .btn:focus {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Reflection Box */
+    .reflection-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    /* Skills Pills */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .skill-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #c8e6c9;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Resources List */
+    .resources-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .resources-list li {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .resources-list li strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    /* Footer */
+    footer {
+      background: #1b2421;
+      color: #d9e2ec;
+      text-align: center;
+      padding: 1.5rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin: 0.2rem 0;
+    }
+
+    @media (max-width: 640px) {
+      .hero-card {
+        padding: 1.75rem 1.25rem;
+      }
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        gap: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav aria-label="Primary Navigation">
+      <a href="#home" class="brand">CampusHealth P2</a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#project">Project 2</a></li>
+        <li><a href="#reflection">Reflection</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#resources">Resources</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home">
+      <div class="hero-card">
+        <span class="badge">TK2323 / TM2213 • Mobile Programming • Project 2</span>
+        <h1>Gao Jinyu</h1>
+        <p class="hero-meta">
+          Matric No: <strong>A214535</strong> &nbsp;|&nbsp;
+          Programme: <strong>[YOUR PROGRAMME]</strong> &nbsp;|&nbsp;
+          Instructor: <strong>Dr. Pt. Norizal</strong>
+        </p>
+        <p class="hero-intro">
+          Welcome to my Project 2 e-Portfolio showcasing <strong>CampusHealth P2</strong>, a 7-screen MVVM Android application built with Jetpack Compose that integrates local SQLite persistence (Room), real-time cloud synchronization (Firebase Firestore), live REST API data (Retrofit), and hardware accelerometer step counting.
+        </p>
+        <div class="sdg-box">
+          <strong>SDG 3: Good Health and Well-being</strong> — Because helping university students track daily exercise, wellness habits, and step activity in one accessible mobile app encourages healthier campus lifestyles.
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECT 2 -->
+    <section id="project">
+      <h2>Project 2: CampusHealth P2</h2>
+      <p class="section-subtitle">
+        A 7-screen MVVM Android application combining Room, Firebase Firestore, Retrofit REST API, and the Accelerometer sensor.
+      </p>
+
+      <article class="card card-featured">
+        <span class="card-tag">Project 2 • Room + Firebase + API + Sensor</span>
+        <h3>CampusHealth P2</h3>
+        <p><strong>Problem Statement:</strong> University students often rely on disconnected tools to track workouts, monitor daily steps, and find wellness tips. CampusHealth P2 unifies these in a 7-screen MVVM app supporting SDG 3: Good Health and Well-being.</p>
+
+        <div class="video-wrapper">
+          <iframe
+            src="https://www.youtube.com/embed/NijYL0F1IcA"
+            title="Project 2 CampusHealth P2 VSR Demo Video"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <p><strong>Core Architecture (7 Screens):</strong></p>
+        <ul class="feature-list">
+          <li><strong>Screen 1 (Login) &amp; Screen 2 (Dashboard):</strong> Stores student name and matric number in ViewModel and displays live counts of local Room logs and Firebase cloud posts.</li>
+          <li><strong>Screen 3 &amp; Screen 4 (Room SQLite CRUD):</strong> Create, read, update (<code>[TODO]</code> to <code>[DONE]</code>), and delete health logs locally via Kotlin coroutines and <code>StateFlow</code>.</li>
+          <li><strong>Screen 4 &amp; Screen 5 (Firebase Firestore + Network Check):</strong> Syncs shared activities to the <code>community_wellness</code> collection in real time, protected by a <code>ConnectivityManager</code> check (<code>NET_CAPABILITY_VALIDATED</code>) that blocks offline uploads with a Toast message.</li>
+          <li><strong>Screen 6 (Retrofit REST API &amp; BMI):</strong> Fetches live daily advice asynchronously from <code>api.adviceslip.com</code> and includes a quick BMI calculator.</li>
+          <li><strong>Screen 7 (Hardware Accelerometer Sensor):</strong> Listens to <code>Sensor.TYPE_ACCELEROMETER</code> to detect steps from acceleration magnitude and saves step sessions straight back into Room.</li>
+        </ul>
+
+        <p><strong>Lessons Learned:</strong> Developing CampusHealth P2 taught me how to orchestrate four core technologies—Room SQLite CRUD, Firebase Firestore real-time cloud sync, Retrofit REST API calls, and the hardware Accelerometer sensor—within a single MVVM + <code>StateFlow</code> architecture. I also learned the value of defensive programming by adding a validated network check to handle offline states gracefully.</p>
+
+        <a class="btn" href="https://github.com/a214535-droid/A214535_GAOJINYU_drptnorizal_Project2" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+      </article>
+    </section>
+
+    <!-- REFLECTION -->
+    <section id="reflection">
+      <h2>Reflection &amp; Learning Journey</h2>
+      <div class="reflection-card">
+        <p>
+          Building <strong>CampusHealth P2</strong> brought together everything I learned in Mobile Programming into one cohesive, real-world Android application. Connecting local Room SQLite storage, live Firebase Firestore cloud synchronization, Retrofit REST API data fetching, and real-time hardware accelerometer readings within an MVVM + <code>StateFlow</code> architecture significantly improved my understanding of reactive UI and state management. Troubleshooting real-world issues like emulator DNS loss and adding proactive <code>ConnectivityManager</code> validation taught me that resilient mobile apps must anticipate and handle failure states gracefully.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills &amp; Tech Stack</h2>
+      <p class="section-subtitle">Core languages, Android frameworks, cloud services, and tools used in CampusHealth P2.</p>
+      <div class="skills-wrap">
+        <span class="skill-pill">Kotlin</span>
+        <span class="skill-pill">Jetpack Compose</span>
+        <span class="skill-pill">Material Design 3</span>
+        <span class="skill-pill">MVVM &amp; StateFlow</span>
+        <span class="skill-pill">Jetpack Navigation (NavHost)</span>
+        <span class="skill-pill">Room SQLite Database</span>
+        <span class="skill-pill">Firebase Firestore</span>
+        <span class="skill-pill">Retrofit REST API</span>
+        <span class="skill-pill">Kotlin Coroutines</span>
+        <span class="skill-pill">Hardware Accelerometer Sensor</span>
+        <span class="skill-pill">ConnectivityManager</span>
+        <span class="skill-pill">Git &amp; GitHub Pages</span>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources">
+      <h2>Resources &amp; Acknowledgements</h2>
+      <ul class="resources-list">
+        <li>
+          <strong>Advice Slip JSON API</strong>
+          Used via Retrofit GET requests on Screen 6 to fetch live wellness and daily advice (<code>https://api.adviceslip.com</code>).
+        </li>
+        <li>
+          <strong>Firebase Firestore</strong>
+          Cloud NoSQL database powering real-time sync for the Campus Community Wall (<code>community_wellness</code> collection).
+        </li>
+        <li>
+          <strong>Android Jetpack Libraries</strong>
+          Compose, Material 3, Navigation Compose, Room Persistence Library, Lifecycle ViewModel, and Coroutines.
+        </li>
+        <li>
+          <strong>Android Hardware &amp; System APIs</strong>
+          <code>SensorManager</code> / <code>Sensor.TYPE_ACCELEROMETER</code> for motion step counting and <code>ConnectivityManager</code> for validated network checks.
+        </li>
+        <li>
+          <strong>AI Assistance Acknowledgement</strong>
+          AI tools (Gemini) were used for debugging assistance (diagnosing emulator DNS errors), generating the network-check boilerplate, organizing the VSR presentation script, and structuring this responsive HTML e-Portfolio.
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Gao Jinyu</strong> (Matric No: A214535) &bull; CampusHealth P2 e-Portfolio</p>
+    <p>TK2323 / TM2213 Mobile Programming &bull; 2026</p>
+  </footer>
+
+</body>
+</html>
