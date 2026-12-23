@@ -428,3 +428,164 @@
         </article>
 
         <!-- Lab 3 -->
+        <article class="card">
+          <span class="card-tag">Lab 3 • Material Design</span>
+          <h3>Lab 3: Material Design 3</h3>
+          <p>Applying Material 3 typography, colour schemes, cards, and theming to create polished interfaces.</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/VhWb0xklYyA"
+              title="Lab 3 Material Design Demo Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p><strong>Reflection:</strong> This lab helped me understand visual hierarchy, spacing, and consistent colour palettes using Material Design 3. Applying proper themes made my app look far more cohesive and user-friendly.</p>
+        </article>
+
+        <!-- Lab 4 -->
+        <article class="card">
+          <span class="card-tag">Lab 4 • Navigation</span>
+          <h3>Lab 4: Multi-Screen Navigation</h3>
+          <p>Connecting multiple screens and passing data between them using Jetpack Navigation (<code>NavHost</code>).</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/Y1cpjCjRsAo"
+              title="Lab 4 Navigation Demo Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p><strong>Reflection:</strong> Lab 4 introduced multi-screen app architecture with <code>NavController</code> and <code>NavHost</code>. Learning how to manage the back stack and pass arguments cleanly prepared me directly for building Project 1 and Project 2.</p>
+        </article>
+
+        <!-- Lab 5 -->
+        <article class="card">
+          <span class="card-tag">Lab 5 • Room</span>
+          <h3>Lab 5: Room SQLite Database</h3>
+          <p>Implementing local data persistence with Room entities, DAOs, ViewModels, and Kotlin coroutines.</p>
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/Wjy1GrNMrq8"
+              title="Lab 5 Room Database Demo Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <p><strong>Reflection:</strong> In Lab 5, I learned how to save, query, update, and delete records permanently on the device using Room and SQLite. Combining Room with <code>StateFlow</code> made my UI automatically stay in sync with database changes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Projects (Project 1 &amp; Project 2)</h2>
+      <p class="section-subtitle">
+        Two major Android Studio applications integrating multi-screen navigation, local databases, cloud sync, REST APIs, and hardware sensors.
+      </p>
+
+      <div class="grid-projects">
+        <!-- Project 1 -->
+        <article class="card">
+          <span class="card-tag">Project 1 • Lab 4 + Working Features</span>
+          <h3>Project 1 (Campus Wellness App)</h3>
+          <p><strong>Problem Statement:</strong> Students need a simple, well-structured mobile app to navigate between daily wellness features and keep track of healthy campus habits.</p>
+          <p><strong>Lessons Learned:</strong> Building Project 1 reinforced my skills in multi-screen Jetpack Navigation, Material Design 3 theming, and connecting interactive Compose screens into a cohesive app flow.</p>
+          <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/18LXS8L8B5ScYxcSXUofkv3IDDVIQOn52?usp=sharing" target="_blank" rel="noopener noreferrer">View Project 1 (Google Drive)</a>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card">
+          <span class="card-tag">Project 2 • Room + Firebase + API + Sensor</span>
+          <h3>CampusHealth P2</h3>
+          <p><strong>Problem Statement:</strong> University students often rely on disconnected tools to track workouts, monitor daily steps, and find wellness tips. CampusHealth P2 unifies these in a 7-screen MVVM app supporting SDG 3.</p>
+
+          <div class="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/NijYL0F1IcA"
+              title="Project 2 CampusHealth P2 VSR Demo Video"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+
+          <ul class="feature-list">
+            <li><strong>Login &amp; Dashboard:</strong> Student info in ViewModel with live Room and Firebase counts.</li>
+            <li><strong>Room SQLite CRUD:</strong> Create, read, update, and delete health logs locally via coroutines &amp; <code>StateFlow</code>.</li>
+            <li><strong>Firebase Firestore + Network Check:</strong> Real-time sync protected by <code>ConnectivityManager</code> validation.</li>
+            <li><strong>Retrofit REST API &amp; BMI:</strong> Live advice from <code>api.adviceslip.com</code> plus BMI calculator.</li>
+            <li><strong>Hardware Accelerometer:</strong> Step counting via <code>Sensor.TYPE_ACCELEROMETER</code> saved directly to Room.</li>
+          </ul>
+
+          <p><strong>Lessons Learned:</strong> CampusHealth P2 taught me how to orchestrate Room, Firebase Firestore, Retrofit, and hardware sensors inside a single MVVM + <code>StateFlow</code> architecture, with defensive offline handling.</p>
+
+          <a class="btn" href="https://github.com/a214535-droid/A214535_GAOJINYU_drptnorizal_Project2" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section id="reflection">
+      <h2>Reflection &amp; Learning Journey</h2>
+      <div class="reflection-card">
+        <p>
+          Progressing from <strong>Lab 1</strong> to <strong>Project 2</strong> transformed how I approach mobile app development. Starting with simple Jetpack Compose layouts and state handling, I gradually mastered Material Design 3, multi-screen navigation, and Room SQLite persistence. Bringing all of those skills together with Firebase Firestore cloud sync, Retrofit REST APIs, and the hardware accelerometer sensor in <strong>CampusHealth P2</strong> gave me practical experience in MVVM architecture, reactive UI with <code>StateFlow</code>, and handling real-world issues like offline network checks.
+        </p>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills &amp; Tech Stack</h2>
+      <p class="section-subtitle">Core languages, Android frameworks, cloud services, and tools used throughout the course.</p>
+      <div class="skills-wrap">
+        <span class="skill-pill">Kotlin</span>
+        <span class="skill-pill">Jetpack Compose</span>
+        <span class="skill-pill">Material Design 3</span>
+        <span class="skill-pill">MVVM &amp; StateFlow</span>
+        <span class="skill-pill">Jetpack Navigation (NavHost)</span>
+        <span class="skill-pill">Room SQLite Database</span>
+        <span class="skill-pill">Firebase Firestore</span>
+        <span class="skill-pill">Retrofit REST API</span>
+        <span class="skill-pill">Kotlin Coroutines</span>
+        <span class="skill-pill">Hardware Accelerometer Sensor</span>
+        <span class="skill-pill">ConnectivityManager</span>
+        <span class="skill-pill">Git &amp; GitHub Pages</span>
+      </div>
+    </section>
+
+    <!-- RESOURCES -->
+    <section id="resources">
+      <h2>Resources &amp; Acknowledgements</h2>
+      <ul class="resources-list">
+        <li>
+          <strong>Advice Slip JSON API</strong>
+          Used via Retrofit GET requests on Screen 6 to fetch live wellness and daily advice (<code>https://api.adviceslip.com</code>).
+        </li>
+        <li>
+          <strong>Firebase Firestore</strong>
+          Cloud NoSQL database powering real-time sync for the Campus Community Wall (<code>community_wellness</code> collection).
+        </li>
+        <li>
+          <strong>Android Jetpack Libraries</strong>
+          Compose, Material 3, Navigation Compose, Room Persistence Library, Lifecycle ViewModel, and Coroutines.
+        </li>
+        <li>
+          <strong>Android Hardware &amp; System APIs</strong>
+          <code>SensorManager</code> / <code>Sensor.TYPE_ACCELEROMETER</code> for motion step counting and <code>ConnectivityManager</code> for validated network checks.
+        </li>
+        <li>
+          <strong>AI Assistance Acknowledgement</strong>
+          AI tools (Gemini) were used for debugging assistance (diagnosing emulator DNS errors), generating the network-check boilerplate, organizing the VSR presentation script, and structuring this responsive HTML e-Portfolio.
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Gao Jinyu</strong> (Matric No: A214535) &bull; Mobile Programming e-Portfolio</p>
+    <p>TK2323 / TM2213 Mobile Programming &bull; 2026</p>
+  </footer>
+
+</body>
+</html>
