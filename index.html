@@ -224,6 +224,55 @@
       margin-bottom: 0.3rem;
     }
 
+    /* Screenshots Gallery */
+    .screenshots-section {
+      margin-top: 2.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+    }
+
+    .screenshots-section h3 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .screenshots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+    }
+
+    .screenshot-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.9rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .screenshot-item img {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .screenshot-item figcaption {
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
     /* Responsive YouTube Embed */
     .video-wrapper {
       position: relative;
@@ -282,6 +331,18 @@
       border-radius: var(--radius);
       padding: 1.75rem;
       box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .reflection-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .reflection-card strong {
+      color: var(--text);
     }
 
     /* Skills Pills */
@@ -376,7 +437,7 @@
         <p class="hero-meta">
           Matric No: <strong>A214535</strong> &nbsp;|&nbsp;
           Programme: <strong>Network Technology</strong> &nbsp;|&nbsp;
-          Instructor: <strong>Dr. Pt. Norizal</strong>
+          Instructor: <strong>Dr. Mohamad Norizal Abdullah</strong>
         </p>
         <p class="hero-intro">
           Welcome to my Mobile Programming e-Portfolio. It documents my full journey from Lab 1 (UI basics) through Lab 5 (Room SQLite database) to two complete Android applications built with Kotlin and Jetpack Compose, culminating in <strong>CampusHealth P2</strong>.
@@ -521,7 +582,7 @@
             <li><strong>Login &amp; Dashboard:</strong> Student info in ViewModel with live Room and Firebase counts.</li>
             <li><strong>Room SQLite CRUD:</strong> Create, read, update, and delete health logs locally via coroutines &amp; <code>StateFlow</code>.</li>
             <li><strong>Firebase Firestore + Network Check:</strong> Real-time sync protected by <code>ConnectivityManager</code> validation.</li>
-            <li><strong>Retrofit REST API &amp; BMI:</strong> Live advice from <code>api.adviceslip.com</code> plus BMI calculator.</li>
+            <li><strong>Retrofit REST API &amp; BMI:</strong> Live advice from <code>api.adviceslip.com</code> via HTTP <code>@GET("advice")</code> plus BMI calculator.</li>
             <li><strong>Hardware Accelerometer:</strong> Step counting via <code>Sensor.TYPE_ACCELEROMETER</code> saved directly to Room.</li>
           </ul>
 
@@ -530,6 +591,51 @@
           <a class="btn" href="https://github.com/a214535-droid/A214535_GAOJINYU_drptnorizal_Project2" target="_blank" rel="noopener noreferrer">View on GitHub</a>
         </article>
       </div>
+
+      <!-- CampusHealth P2 App Screenshots -->
+      <div class="screenshots-section">
+        <h3>CampusHealth P2 — App Screenshots</h3>
+        <p class="section-subtitle" style="margin-bottom: 0.5rem;">
+          Visual walkthrough of the key screens, local persistence, cloud synchronization, REST API integration, and hardware sensor testing.
+        </p>
+
+        <div class="screenshots-grid">
+          <figure class="screenshot-item">
+            <img src="login.png" alt="CampusHealth P2 Login Screen" />
+            <figcaption><strong>1. Welcome / Login:</strong> Student Name &amp; Matric Number (A214535) entry screen.</figcaption>
+          </figure>
+
+          <figure class="screenshot-item">
+            <img src="home.png" alt="CampusHealth P2 Home Dashboard" />
+            <figcaption><strong>2. Home Dashboard:</strong> Jetpack Compose overview linking to all wellness modules.</figcaption>
+          </figure>
+
+          <figure class="screenshot-item">
+            <img src="step-counter.png" alt="Step Counter Sensor Screen" />
+            <figcaption><strong>3. Step Counter:</strong> Real-time step tracking via <code>Sensor.TYPE_ACCELEROMETER</code>.</figcaption>
+          </figure>
+
+          <figure class="screenshot-item">
+            <img src="api-bmi.png" alt="Daily Advice API and BMI Screen" />
+            <figcaption><strong>4. Wellness Advice &amp; BMI:</strong> Live tip fetched via Retrofit <code>@GET("advice")</code> plus BMI calculator.</figcaption>
+          </figure>
+
+          <figure class="screenshot-item">
+            <img src="room-history.png" alt="Room Database History Screen" />
+            <figcaption><strong>5. Local History (Room):</strong> Saved health records persisted locally using Room SQLite.</figcaption>
+          </figure>
+
+          <figure class="screenshot-item">
+            <img src="firebase1.png" alt="Firebase App Screen" />
+            <figcaption><strong>6. Firebase App Interface:</strong> Community wellness screen synced with Firestore in real time.</figcaption>
+          </figure>
+
+          <figure class="screenshot-item">
+            <img src="firebase.png" alt="Firebase Firestore Console" />
+            <figcaption><strong>7. Firebase Cloud Sync:</strong> Real-time documents synced to the Firestore database console.</figcaption>
+          </figure>
+        </div>
+      </div>
     </section>
 
     <!-- REFLECTION -->
@@ -537,7 +643,13 @@
       <h2>Reflection &amp; Learning Journey</h2>
       <div class="reflection-card">
         <p>
-          Progressing from <strong>Lab 1</strong> to <strong>Project 2</strong> transformed how I approach mobile app development. Starting with simple Jetpack Compose layouts and state handling, I gradually mastered Material Design 3, multi-screen navigation, and Room SQLite persistence. Bringing all of those skills together with Firebase Firestore cloud sync, Retrofit REST APIs, and the hardware accelerometer sensor in <strong>CampusHealth P2</strong> gave me practical experience in MVVM architecture, reactive UI with <code>StateFlow</code>, and handling real-world issues like offline network checks.
+          Building <strong>CampusHealth P2</strong> helped me move beyond basic Jetpack Compose UI layouts to integrating real-world Android architecture components under the <strong>MVVM</strong> pattern. Across Lab 1 to Project 2, I learned how data flows across multiple layers: capturing real-time hardware input from <strong><code>Sensor.TYPE_ACCELEROMETER</code></strong>, fetching external JSON data via <strong>Retrofit</strong>, persisting records locally with <strong>Room</strong>, and synchronizing updates to <strong>Firebase Firestore</strong> with reactive <code>StateFlow</code> state management.
+        </p>
+        <p>
+          One specific technical challenge I faced was handling <strong>network requests and permissions properly</strong>. I clarified the distinct roles of the two normal permissions in <code>AndroidManifest.xml</code>: <strong><code>INTERNET</code></strong> is required to open network sockets for Retrofit and Firebase, whereas <strong><code>ACCESS_NETWORK_STATE</code></strong> allows <code>ConnectivityManager</code> to check whether the device is online before executing a call. For the external API integration (<code>https://api.adviceslip.com/</code>), I implemented an HTTP <strong><code>@GET("advice")</code></strong> request method in <code>DataAndNetwork.kt</code> to retrieve daily wellness tips asynchronously and prevent crashes when the device is offline.
+        </p>
+        <p>
+          Another practical challenge was testing the <strong>step counter</strong> inside the Android Emulator without a physical device. Using the emulator's <strong>Virtual Sensors (Device Pose)</strong>, I simulated X/Y/Z-axis movement, observed live accelerometer updates, and verified that recorded step counts persisted properly into Room. Looking ahead, I would improve the step-detection filtering algorithm to reduce false positives from casual shaking, cache the latest daily advice offline, and add automated unit tests for the ViewModel and BMI calculation logic.
         </p>
       </div>
     </section>
@@ -584,7 +696,7 @@
         </li>
         <li>
           <strong>AI Assistance Acknowledgement</strong>
-          AI tools (Gemini) were used for debugging assistance (diagnosing emulator DNS errors), generating the network-check boilerplate, organizing the VSR presentation script, and structuring this responsive HTML e-Portfolio.
+          AI tools (Gemini) were used as a learning aid for debugging emulator network issues, reviewing technical explanations, and refining the responsive HTML layout of this e-Portfolio.
         </li>
       </ul>
     </section>
