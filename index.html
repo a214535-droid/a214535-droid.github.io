@@ -224,6 +224,33 @@
       margin-bottom: 0.3rem;
     }
 
+    /* Inline Lab / Project 1 Screenshot Box */
+    .card-screenshot {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.75rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-screenshot img {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.09);
+    }
+
+    .card-screenshot figcaption {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
     /* Screenshots Gallery */
     .screenshots-section {
       margin-top: 2.5rem;
@@ -461,6 +488,10 @@
           <span class="card-tag">Lab 1 • UI</span>
           <h3>Lab 1: Jetpack Compose UI Basics</h3>
           <p>Building static layouts with Column, Row, Box, Text, Image, and Modifiers in Jetpack Compose.</p>
+          <figure class="card-screenshot">
+            <img src="lab1.png" alt="Lab 1 Static UI Layout Screenshot" />
+            <figcaption><strong>Lab 1:</strong> Static UI layout with Compose.</figcaption>
+          </figure>
           <div class="video-wrapper">
             <iframe
               src="https://www.youtube.com/embed/W2ySQfKf6m8"
@@ -477,6 +508,10 @@
           <span class="card-tag">Lab 2 • Interaction</span>
           <h3>Lab 2: State &amp; User Interaction</h3>
           <p>Handling user input, buttons, and dynamic UI updates using <code>remember</code> and <code>mutableStateOf</code>.</p>
+          <figure class="card-screenshot">
+            <img src="lab2.png" alt="Lab 2 Interactive State Update Screenshot" />
+            <figcaption><strong>Lab 2:</strong> Interactive state update screen.</figcaption>
+          </figure>
           <div class="video-wrapper">
             <iframe
               src="https://www.youtube.com/embed/XYYjKsG1M1s"
@@ -493,6 +528,10 @@
           <span class="card-tag">Lab 3 • Material Design</span>
           <h3>Lab 3: Material Design 3</h3>
           <p>Applying Material 3 typography, colour schemes, cards, and theming to create polished interfaces.</p>
+          <figure class="card-screenshot">
+            <img src="lab3.png" alt="Lab 3 Material Design 3 Themed Screen" />
+            <figcaption><strong>Lab 3:</strong> Material Design 3 themed screen.</figcaption>
+          </figure>
           <div class="video-wrapper">
             <iframe
               src="https://www.youtube.com/embed/VhWb0xklYyA"
@@ -509,6 +548,10 @@
           <span class="card-tag">Lab 4 • Navigation</span>
           <h3>Lab 4: Multi-Screen Navigation</h3>
           <p>Connecting multiple screens and passing data between them using Jetpack Navigation (<code>NavHost</code>).</p>
+          <figure class="card-screenshot">
+            <img src="lab4.png" alt="Lab 4 Multi-Screen Navigation Screenshot" />
+            <figcaption><strong>Lab 4:</strong> Multi-screen navigation detail page.</figcaption>
+          </figure>
           <div class="video-wrapper">
             <iframe
               src="https://www.youtube.com/embed/Y1cpjCjRsAo"
@@ -525,6 +568,10 @@
           <span class="card-tag">Lab 5 • Room</span>
           <h3>Lab 5: Room SQLite Database</h3>
           <p>Implementing local data persistence with Room entities, DAOs, ViewModels, and Kotlin coroutines.</p>
+          <figure class="card-screenshot">
+            <img src="lab5.png" alt="Lab 5 Room SQLite Saved Records Screenshot" />
+            <figcaption><strong>Lab 5:</strong> Room SQLite saved records list.</figcaption>
+          </figure>
           <div class="video-wrapper">
             <iframe
               src="https://www.youtube.com/embed/Wjy1GrNMrq8"
@@ -551,6 +598,10 @@
           <span class="card-tag">Project 1 • Lab 4 + Working Features</span>
           <h3>Project 1 (Campus Wellness App)</h3>
           <p><strong>Problem Statement:</strong> Students need a simple, well-structured mobile app to navigate between daily wellness features and keep track of healthy campus habits.</p>
+          <figure class="card-screenshot">
+            <img src="project1.png" alt="Project 1 Campus Wellness Main Feature Screen" />
+            <figcaption><strong>Project 1:</strong> Campus Wellness main feature screen.</figcaption>
+          </figure>
           <div class="video-wrapper">
             <iframe
               src="https://www.youtube.com/embed/SczqJlf9MTM"
@@ -649,7 +700,7 @@
           One specific technical challenge I faced was handling <strong>network requests and permissions properly</strong>. I clarified the distinct roles of the two normal permissions in <code>AndroidManifest.xml</code>: <strong><code>INTERNET</code></strong> is required to open network sockets for Retrofit and Firebase, whereas <strong><code>ACCESS_NETWORK_STATE</code></strong> allows <code>ConnectivityManager</code> to check whether the device is online before executing a call. For the external API integration (<code>https://api.adviceslip.com/</code>), I implemented an HTTP <strong><code>@GET("advice")</code></strong> request method in <code>DataAndNetwork.kt</code> to retrieve daily wellness tips asynchronously and prevent crashes when the device is offline.
         </p>
         <p>
-          Another practical challenge was testing the <strong>step counter</strong> inside the Android Emulator without a physical device. Using the emulator's <strong>Virtual Sensors (Device Pose)</strong>, I simulated X/Y/Z-axis movement, observed live accelerometer updates, and verified that recorded step counts persisted properly into Room. Looking ahead, I would improve the step-detection filtering algorithm to reduce false positives from casual shaking, cache the latest daily advice offline, and add automated unit tests for the ViewModel and BMI calculation logic.
+          Another practical challenge was testing the <strong>step counter</strong> inside the Android Emulator without a physical device. Using the emulator's <strong>Virtual Sensors (Device Pose)</strong>, I simulated X/Y/Z-axis movement, observed live accelerometer updates, and verified that recorded step counts persisted properly into Room. Looking ahead, I would improve the step-detection filtering algorithm to reduce false positives from casual shaking, cache the latest daily advice offline, and add automated unit tests for the ViewModel and BMI calculation logic. By bringing daily step tracking, BMI calculation, wellness advice, and community health sharing into one accessible mobile app, <strong>CampusHealth P2</strong> directly supports <strong>SDG 3 (Good Health and Well-being)</strong> by encouraging university students to build consistent, healthier campus habits.
         </p>
       </div>
     </section>
